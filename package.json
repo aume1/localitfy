@@ -238,10 +238,11 @@
   },
   "overrides": {
     "@electron/universal": {
-      "minimatch": "11.0.5"
+      "minimatch": "11.0.10"
     },
     "app-builder-lib": {
-      "minimatch": "11.0.5"
-    }
+      "minimatch": "11.0.10"
+    },
+    "tar": "8.1.3"
   }
 }
