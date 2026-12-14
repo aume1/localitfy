@@ -86,3 +86,12 @@ test("guest artists on album tracks do not split the album's cover", () => {
   ];
   assert.deepEqual(ids(pick(songs)), ["u1", "w1", "b1", "l1"]);
 });
+
+test("daily mix and similar-songs covers use the same no-duplicates picker", () => {
+  const mix = read("src/features/covers/MixCoverArtwork.tsx");
+  assert.match(mix, /pickPlaylistCollageSongs\(/);
+  assert.doesNotMatch(mix, /pickHomeMixArtwork/);
+  const similar = read("src/features/analysis/SimilarSongsDialog.tsx");
+  assert.match(similar, /<MixCoverArtwork songs=\{seed.songs\}/);
+  assert.doesNotMatch(similar, /<PlaylistCoverCollage/);
+});
